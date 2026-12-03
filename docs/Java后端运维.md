@@ -23,6 +23,12 @@ Flyway 自动部署 `sf_*` 迁移，Prisma 管工作台数据库。停止 Java/�
 .\scripts\smoke-research.ps1 -Live
 ```
 
+冒烟脚本默认在 `51939` 启动独立 JVM。如果端口已被占用，可选择本机其他空闲端口：
+
+```powershell
+.\scripts\smoke-research.ps1 -Port 51940
+```
+
 Maven 的集成测试使用临时数据库。冒烟在备用端口启动和停止自己的 JVM，在开发库保留测试记录；进程日志写入 `.runtime/java-smoke`。不调用模型。外部行情失败时检查公开数据源和日期范围；快照复用保留实际来源和原抓取时间。遇到 `EVIDENCE_REJECTED`，检查证券、价格区间、来源和摘要。重启后重新登录，SSE 可用最后事件 ID 重放。
 
 公告采集和 PDF 解析由 Java 执行；Neo4j 失败时可在修复后重新触发采集。模型参数、证据和未知调用结果的处理见 [公告审核](公告正文与关系审核.md) 和 [Agent 问答](Agent知识问答接入.md)。
